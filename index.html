@@ -1,0 +1,62 @@
+<h2 class="tl-page-title" style="font-weight: 500; color: var(--text-primary); margin: 0 0 1.5rem;">함평민간인학살</h2>
+<style>
+.tl-page-title { font-size: 22px; }
+.tl-wrap { position: relative; padding: 0.5rem 0; max-width: 800px; }
+.tl-line { position: absolute; top: 10px; bottom: 10px; left: 32px; width: 2px; background: #B5D4F4; }
+.tl-item { position: relative; display: flex; align-items: flex-start; gap: 18px; padding: 12px 0; cursor: pointer; max-width: 800px; }
+.tl-icon { flex-shrink: 0; width: 66px; height: 66px; border-radius: 50%; background: var(--surface-2); border: 2px solid #B5D4F4; display: flex; align-items: center; justify-content: center; font-size: 28px; z-index: 1; transition: all 0.15s; }
+.tl-item.active .tl-icon { background: #185FA5; border-color: #185FA5; transform: scale(1.08); }
+.tl-body { padding-top: 10px; min-width: 0; }
+.tl-year { font-size: 15px; color: var(--text-secondary); margin-bottom: 4px; }
+.tl-title { font-size: 19px; font-weight: 400; color: var(--text-primary); }
+.tl-item.active .tl-title { font-weight: 500; color: #0C447C; }
+.tl-popup { margin: 6px 0 6px 84px; padding: 1rem 1.1rem; background: var(--surface-1); border-radius: 12px; border: 0.5px solid #B5D4F4; max-width: 66.66%; box-sizing: border-box; }
+.tl-popup-desc { font-size: 17px; line-height: 1.8; color: var(--text-secondary); margin: 0; }
+
+@media (max-width: 600px) {
+  .tl-page-title { font-size: 16px; }
+  .tl-line { left: 20px; }
+  .tl-item { gap: 12px; }
+  .tl-icon { width: 40px; height: 40px; font-size: 16px; border-width: 1px; }
+  .tl-body { padding-top: 6px; }
+  .tl-year { font-size: 16px; }
+  .tl-title { font-size: 16px; }
+  .tl-popup { margin-left: 52px; margin-right: 0; max-width: none; width: calc(100% - 52px); }
+  .tl-popup-desc { font-size: 16px; }
+}
+</style>
+<div class="tl-wrap">
+  <div class="tl-line"></div>
+  <div id="tl-list"></div>
+</div>
+<script>
+const events = [
+  { year: "1950년 11월", icon: "🏘️", title: "11사단 창설과 함평 배치", desc: "한국전쟁 중 정부는 후방 지역의 치안을 확보하기 위해 11사단을 새로 만들었어요. 이 부대의 20연대 2대대 5중대가 전남 함평 일대에 배치되면서, 이후 40여 일간 이어지는 대규모 민간인 희생 사건의 시작점이 되었습니다." },
+  { year: "1950년 12월 6일", icon: "🔥", title: "월야면 학살", desc: "새벽 무렵 군인들이 월야면 정산리의 장교마을과 동촌마을에 들이닥쳐 집집마다 불을 지르고 주민들을 마을 앞 논으로 몰아넣었어요. 이후 기관총으로 무차별 총격을 가했고, 쓰러진 사람들 중 살아있는 이를 다시 확인해 사살하기까지 했습니다. 진실화해위원회 조사에 따르면 장교마을에서 9~22명, 동촌마을에서 33명 등 최소 수십 명의 주민이 이날 희생되었습니다." },
+  { year: "1950년 12월 31일", icon: "🏚️", title: "해보면 학살", desc: "월야면 사건 이후에도 5중대의 학살은 계속되어, 이날 해보면 대창리 성대마을 주민들도 같은 방식으로 총살당했어요. 군인들은 청년방위대원을 동원해 희생자들의 시신을 마을 방죽(저수지)에 던져 넣기도 했습니다. 이렇게 40여 일 동안 이어진 학살로 함평군 전체에서는 진실화해위원회 기준 최소 249명, 국회 조사 기준으로는 최대 607명이 목숨을 잃은 것으로 파악됩니다." },
+  { year: "1951년 1월 14일", icon: "🗣️", title: "나산면 학살", desc: "5중대 군인들은 나산면 우치리 소재마을에 들이닥쳐 앞선 마을들과 같은 방식으로 작전을 벌였어요. 집집마다 불을 지르고 주민들을 마을 앞으로 불러 모은 뒤 총으로 사살했으며, 이보다 이틀 앞선 1월 12일에는 해보면 상곡리 모평마을에서도 같은 방식의 학살이 있었습니다. 이 무렵 함평 곳곳에서 이런 학살이 반복되면서 지역 전체가 극심한 공포에 휩싸였습니다." },
+  { year: "1951년 2월 20일", icon: "🌕", title: "대보름작전과 불갑산 학살", desc: "군경은 '대보름작전'이라는 이름으로 불갑산 일대를 포위하고 대대적인 수색을 벌였어요. 산속에 피난해 있던 주민들, 특히 여성과 어린이, 노인들까지 총살당했습니다. 국군의 작전 기록에는 두 달간의 토벌로 약 1,005명을 사살했다고 적혀 있으며, 그중에서도 이날 하루에만 약 1천 명이 희생되었다는 증언과 보도가 전해집니다." },
+  { year: "2009년", icon: "🔍", title: "유해 발굴로 진실이 드러남", desc: "58년이 지난 뒤, 진실화해위원회가 불갑산 광암리 일대를 발굴한 결과 여성과 어린이로 추정되는 유해 160여 구와 비녀, 신발 같은 생활 유품 500여 점이 발견됐어요. 이는 이곳에서 희생된 사람들이 빨치산이 아니라 산으로 내몰린 평범한 마을 주민이었다는 결정적인 증거가 되었습니다. 그동안 희생자와 유족들에게 씌워졌던 '빨갱이'라는 누명도 이때 비로소 벗겨지기 시작했습니다." },
+  { year: "최근", icon: "🕊️", title: "위령비 건립과 추모", desc: "희생된 분들을 기억하고 명예를 되찾아주기 위해 함평군과 유족회는 위령비와 위령탑을 세웠어요. 해마다 이곳에서 합동 위령제를 열어 억울하게 세상을 떠난 분들의 넋을 기리고 있습니다." }
+];
+
+const list = document.getElementById('tl-list');
+
+function render(activeIdx) {
+  list.innerHTML = '';
+  events.forEach((ev, i) => {
+    const item = document.createElement('div');
+    item.className = 'tl-item' + (i === activeIdx ? ' active' : '');
+    item.innerHTML = `<div class="tl-icon">${ev.icon}</div><div class="tl-body"><div class="tl-year">${ev.year}</div><div class="tl-title">${ev.title}</div></div>`;
+    item.onclick = () => render(i === activeIdx ? -1 : i);
+    list.appendChild(item);
+    if (i === activeIdx) {
+      const popup = document.createElement('div');
+      popup.className = 'tl-popup';
+      popup.innerHTML = `<p class="tl-popup-desc">${ev.desc}</p>`;
+      list.appendChild(popup);
+    }
+  });
+}
+render(-1);
+</script>
